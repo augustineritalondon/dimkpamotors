@@ -110,6 +110,7 @@ export default function Home() {
   const [selectedImage, setSelectedImage] = useState<string | null>(null);
   const [displayedImages, setDisplayedImages] = useState(images.slice(0, 6));
   const [loadMore, setLoadMore] = useState(true);
+  const [isVideoPlaying, setIsVideoPlaying] = useState(false);
   const videoRef = useRef<HTMLVideoElement>(null);
 
   const openModal = (src: string) => {
@@ -134,6 +135,7 @@ export default function Home() {
   useEffect(() => {
     const video = videoRef.current;
     if (!video) return;
+    if (!isVideoPlaying) return; // Only observe if playing
 
     const observer = new window.IntersectionObserver(
       ([entry]) => {
@@ -151,7 +153,16 @@ export default function Home() {
     return () => {
       observer.disconnect();
     };
-  }, []);
+  }, [isVideoPlaying]);
+
+  const handlePlayVideo = () => {
+    const video = videoRef.current;
+    if (video) {
+      video.muted = false;
+      video.play();
+      setIsVideoPlaying(true);
+    }
+  };
 
   return (
     <div>
@@ -587,17 +598,34 @@ export default function Home() {
           />
         </div>
 
-        <div className="flex items-center justify-center w-full">
+        <div className="flex items-center justify-center w-full relative">
           <video
             ref={videoRef}
             src="/video.mp4"
-            autoPlay
+            autoPlay={isVideoPlaying}
             loop
-            muted
             playsInline
             className="max-w-[850px] max-h-[450px] w-full rounded-lg shadow-lg"
             style={{ objectFit: "cover" }}
+            controls={isVideoPlaying}
           ></video>
+          {!isVideoPlaying && (
+            <button
+              onClick={handlePlayVideo}
+              className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 bg-[#FFBA49] text-black  rounded-full font-bold shadow-lg"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="38"
+                height="38"
+                viewBox="0 0 32 32"
+                fill="none"
+              >
+                <circle cx="16" cy="16" r="16" fill="#FFBA49" />
+                <polygon points="12,10 24,16 12,22" fill="#000" />
+              </svg>
+            </button>
+          )}
         </div>
 
         <div className="pt-10">
