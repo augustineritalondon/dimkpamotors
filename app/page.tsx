@@ -595,7 +595,8 @@ export default function Home() {
             loop
             muted
             playsInline
-            style={{ maxWidth: "100%" }}
+            className="max-w-[850px] max-h-[450px] w-full rounded-lg shadow-lg"
+            style={{ objectFit: "cover" }}
           ></video>
         </div>
 
