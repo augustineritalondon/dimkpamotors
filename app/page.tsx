@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useRef, useEffect } from "react";
 
 import Image from "next/image";
 import { Call, DirectSend, Instagram } from "iconsax-react";
@@ -110,6 +110,7 @@ export default function Home() {
   const [selectedImage, setSelectedImage] = useState<string | null>(null);
   const [displayedImages, setDisplayedImages] = useState(images.slice(0, 6));
   const [loadMore, setLoadMore] = useState(true);
+  const videoRef = useRef<HTMLVideoElement>(null);
 
   const openModal = (src: string) => {
     setSelectedImage(src);
@@ -129,6 +130,28 @@ export default function Home() {
     }
     setDisplayedImages((prev) => [...prev, ...nextImages]);
   };
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+
+    const observer = new window.IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          video.play();
+        } else {
+          video.pause();
+        }
+      },
+      { threshold: 0.5 }
+    );
+
+    observer.observe(video);
+
+    return () => {
+      observer.disconnect();
+    };
+  }, []);
 
   return (
     <div>
@@ -300,7 +323,7 @@ export default function Home() {
 
             <div className="relative z-10">
               <h1 className="text-[24px] font-bold mt-5 mb-2 ">
-                Armoured Vehicles
+                Sales of Armoured Vehicles
               </h1>
               <p className="text-lg">
                 We sell Specialized Armoured Civilian Security Vehicles such as,
@@ -564,6 +587,18 @@ export default function Home() {
           />
         </div>
 
+        <div className="flex items-center justify-center w-full">
+          <video
+            ref={videoRef}
+            src="/video.mp4"
+            autoPlay
+            loop
+            muted
+            playsInline
+            style={{ maxWidth: "100%" }}
+          ></video>
+        </div>
+
         <div className="pt-10">
           <Image
             src="/WhatsApp Image 2021-11-22 at 11.33 1 (1).png"
@@ -706,7 +741,7 @@ export default function Home() {
               <li className="my-5 text-lg ">Sales of Armoured Vehicles</li>
               <li className="my-5 text-lg ">Amoured Vehicle Rental Service</li>
               <li className="my-5 text-lg ">Amoured Vehicle Maintenance</li>
-              <li className="my-5 text-lg ">Armouted Vehicle Spare Parts</li>
+              <li className="my-5 text-lg ">Armoured Vehicle Spare Parts</li>
               <li className="my-5 text-lg ">Armouring of Soft Skin Vehcile</li>
             </ul>
           </div>
@@ -720,7 +755,9 @@ export default function Home() {
               </li>
               <li className="my-2 text-lg flex items-center gap-3">
                 <DirectSend size="25" color="#fff" />
-                <p>dimkpa@dimkpamotors.com</p>
+                <a href="mailto:dimkpa@dimkpamotors.com">
+                  dimkpa@dimkpamotors.com
+                </a>
               </li>
               <li className="my-2 text-lg flex items-center gap-3">
                 <Location size="25" color="#fff" />
