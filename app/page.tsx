@@ -270,7 +270,36 @@ export default function Home() {
               <a href="#footer">Contact us</a>
             </button>
           </div>
+
         </div>
+<div>
+  <h1 className="text-2xl font-bold text-center md:text-3xl md:mt-32 mt-10 mb-10">Tested and Trusted Materials for your Ultimate Protection</h1>
+
+  <div className="lg:flex gap-10 md:px-10">
+    <div className="lg:w-1/2">
+      <video
+        src="/protect video 1.mp4"
+        className=" w-full h-[450px] aspect-auto object-cover"
+        controls
+        playsInline
+        loop
+        muted
+        autoPlay
+      />
+    </div>
+    <div className="md:w-1/2 mt-5 md:mt-0">
+      <video
+        src="/protect video 2.mp4"
+        className=" w-full h-[450px] aspect-auto object-cover"
+        controls
+        playsInline
+        loop
+        muted
+        autoPlay
+      />
+    </div>
+  </div>
+</div>
       </div>
 
       <div
